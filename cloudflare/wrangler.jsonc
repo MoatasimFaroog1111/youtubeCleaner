@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "youtube-cleaner",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Cron only: no public URL.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Keep secrets and vars set in the dashboard across deploys.
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  // Once a day at 03:00 UTC (06:00 in Riyadh).
+  "triggers": { "crons": ["0 3 * * *"] },
+  "vars": {
+    // Preview only. Live changes need DRY_RUN=false and
+    // YOUTUBE_WRITE_APPROVAL=I_APPROVE set in the dashboard.
+    "DRY_RUN": "true"
+  }
+}
