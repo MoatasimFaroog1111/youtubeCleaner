@@ -26,3 +26,21 @@ jobs:
           LOG_PATH: /tmp/kids_guardian.log
           CLEAN_LOG_PATH: /tmp/cleaning_log.json
           EDU_LOG_PATH: /tmp/educational_log.json
+
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: cloudflare
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: cloudflare/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+

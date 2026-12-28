@@ -64,3 +64,9 @@ python -m pytest -q
 ```
 
 In preview mode, removal totals indicate candidates, not actual deletions.
+
+## Cloudflare Workers (daily schedule)
+
+The `cloudflare/` folder runs the same daily cleaning and educational
+discovery as a Cloudflare Worker on the Free plan, in preview mode by default.
+See [cloudflare/README.md](cloudflare/README.md).
